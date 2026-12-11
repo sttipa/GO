@@ -1,0 +1,108 @@
+=== GENERATOR POTVRDA O KORIŠTENJU GODIŠNJEG ODMORA (GO) ===
+UŠP Ogulin / HRVATSKE ŠUME d.o.o.
+
+Svrha: automatski iz Excel evidencije radnog vremena (izvoza iz web aplikacije)
+       generira PDF potvrde o korištenju GO za odabranu radnu jedinicu i mjesec.
+
+------------------------------------------------------------
+1) ŠTO TREBA (prije pokretanja)
+------------------------------------------------------------
+- Windows računalo.
+- Instaliran Microsoft Word (Office 2010 ili noviji; potreban za izvoz u PDF).
+  Napomena za Office 2007: treba instaliran "Save as PDF" dodatak.
+- Nije potreban instaliran Python (dolazi uz paket u mapi "python").
+
+
+------------------------------------------------------------
+2) STRUKTURA FOLDERA
+------------------------------------------------------------
+GO_POTVRDE\
+  GENERIRAJ_POTVRDE.bat          <- pokretanje (dvoklik)
+  generiraj_potvrde.py           <- program
+  employees.json                 <- djelatnici / rješenja po jedinicama
+  UPUTE.txt                      <- ove upute
+  ulazni dokumenti\
+     1\  2\  3\  4\  5\  6\  7\  8\  9\  10\  11\  12\   <- Excel po mjesecima
+     Potvrda o korištenju godisnjeg odmora_TEMPLATE.doc  <- predložak (NE MIJENJATI)
+  izlaz\
+     1\ ... 12\                  <- ovdje se spremaju PDF potvrde
+  python\                        <- ugrađeni Python (NE MIJENJATI)
+
+
+------------------------------------------------------------
+3) KAKO SE KORISTI (korak po korak)
+------------------------------------------------------------
+1. Iz web aplikacije izvezi Excel evidenciju radnog vremena za željeni mjesec
+   (format "Djelatnik - sa intervalima rada", .xlsx) i spremi ga u mapu
+   ulazni dokumenti\<broj_mjeseca>\   (npr. za studeni u 11\).
+2. Pokreni dvoklikom: GENERIRAJ_POTVRDE.bat
+3. Program će pitati:
+   - "Odaberi radnu jedinicu / odjel" -> upiši broj (1-7) i Enter
+       1) Šumarija Drežnica
+       2) Šumarija Jasenak
+       3) Šumarija Josipdol
+       4) Šumarija Ogulin
+       5) Šumarija Saborsko-Plaški
+       6) Proizvodni odjel
+       7) Komercijalni odjel
+   - "Za koji mjesec želiš napraviti potvrde? (1-12)" -> upiši broj i Enter
+4. Gotove PDF potvrde nalaze se u: izlaz\<mjesec>\<jedinica>\
+   (npr. izlaz\11\proizvodni-odjel\)
+
+Napomena:
+- Datum na potvrdi je DAN pokretanja programa (dan izrade potvrde).
+- UR.BROJ potvrde ostaje s otvorenom crticom na kraju (upisuje se ručno po potrebi).
+- Djelatnici koji u tom mjesecu nemaju GO dane se preskaču (ispis "Preskočeno").
+
+
+------------------------------------------------------------
+4) UREĐIVANJE DJELATNIKA (employees.json)
+------------------------------------------------------------
+Datoteka employees.json sadrži popis djelatnika po jedinicama.
+Za svaku osobu potrebni su podaci (uzimaju se iz Rješenja o GO):
+  - ime i prezime (točno kako piše u Excel evidenciji)
+  - OIB
+  - spol: "M" ili "F" (bitno zbog "radnik/radnica", "zaposlen/zaposlena")
+  - radno_mjesto
+  - rjesenje: klasa, urbroj, datum (iz Rješenja o godišnjem odmoru)
+
+Primjer zapisa:
+    {
+      "id": "ime-prezime",
+      "ime": "Ime Prezime",
+      "oib": "12345678901",
+      "spol": "M",
+      "radno_mjesto": "Stručni referent",
+      "rjesenje": { "klasa": "OG/26-01/-___", "urbroj": "10-00-08/02-26-__", "datum": "25.02.2026." },
+      "aktivan": true
+    }
+
+Upute:
+- Podatke za novu jedinicu dodaj u odgovarajući blok "employees": [ ... ].
+- Pazi na zareze i navodnike (JSON format). Za provjeru formata možeš koristiti
+  bilo koji online "JSON validator".
+- Ako ime u Excelu ne odgovara točno imenu u employees.json, program pokušava
+  prepoznati osobu; ako ne uspije, javi "nema u employees.json".
+
+
+------------------------------------------------------------
+5) ČESTA PITANJA / PROBLEMI
+------------------------------------------------------------
+- "GREŠKA: ne postoji ... .xlsx"  -> Excel nije u pravoj mapi. Spremi ga u
+  ulazni dokumenti\<mjesec>\.
+- "nema upisanih djelatnika"       -> za tu jedinicu employees.json je prazan.
+- "nema u employees.json"          -> ime u Excelu ne postoji u popisu te jedinice.
+- "nema GO dana"                   -> osoba nema evidentiran GO u tom mjesecu (OK).
+- Word/COM greška / PDF se ne radi -> provjeri je li MS Word instaliran i aktivan
+  (pokreni Word jednom ručno; za Office 2007 treba "Save as PDF" dodatak).
+- Program se odmah zatvori         -> pokreni iz Command Prompta da vidiš poruku:
+  cd /d "PUTANJA\DO\GO_POTVRDE"  pa  python\python.exe generiraj_potvrde.py
+
+
+------------------------------------------------------------
+6) NAPREDNO (nije obavezno)
+------------------------------------------------------------
+Pokretanje iz naredbenog retka s parametrima:
+  python\python.exe generiraj_potvrde.py --jedinica "Proizvodni odjel" --mjesec 11
+  python\python.exe generiraj_potvrde.py --jedinica 6 --mjesec 11 --only "Mario"
+  python\python.exe generiraj_potvrde.py --mjesec 11 --date 10.12.2026.

@@ -1,0 +1,725 @@
+{
+  "verzija": 2,
+  "organizacija": {
+    "naziv": "HRVATSKE ŠUME d.o.o. Zagreb",
+    "sjediste": "Zagreb",
+    "usp": "UŠP Ogulin",
+    "mjesto_izdavanja": "Ogulin",
+    "klasa_potvrde_prefiks": "OG/26-01/133",
+    "urbroj_potvrde_prefiks": "10-00-01/01-26-",
+    "naputak": {
+      "klasa": "DIR/21-01/1403",
+      "urbroj": "00-07-03/01-25-31",
+      "datum": "25.02.2025."
+    }
+  },
+  "jedinice": [
+    {
+      "id": "dreznica",
+      "naziv": "Šumarija Drežnica",
+      "jedinica_tekst": "Šumariji Drežnica",
+      "employees": []
+    },
+    {
+      "id": "jasenak",
+      "naziv": "Šumarija Jasenak",
+      "jedinica_tekst": "Šumariji Jasenak",
+      "employees": []
+    },
+    {
+      "id": "josipdol",
+      "naziv": "Šumarija Josipdol",
+      "jedinica_tekst": "Šumariji Josipdol",
+      "employees": []
+    },
+    {
+      "id": "ogulin",
+      "naziv": "Šumarija Ogulin",
+      "jedinica_tekst": "Šumariji Ogulin",
+      "employees": [
+        {
+          "id": "drazen-badanjak",
+          "ime": "Dražen Badanjak",
+          "oib": "66185904564",
+          "spol": "M",
+          "radno_mjesto": "Lugar",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-114",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "svjetlana-bartolovic",
+          "ime": "Svjetlana Bartolović",
+          "oib": "33127885807",
+          "spol": "F",
+          "radno_mjesto": "Spremačica",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-115",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "borna-blaskovic",
+          "ime": "Borna Blašković",
+          "oib": "58781136339",
+          "spol": "M",
+          "radno_mjesto": "Pomoćnik revirnika poslovođa",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-116",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "damir-brozinic",
+          "ime": "Damir Brozinić",
+          "oib": "21871980129",
+          "spol": "M",
+          "radno_mjesto": "Lugar",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-117",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "drazen-draskovic",
+          "ime": "Dražen Drašković",
+          "oib": "49708888479",
+          "spol": "M",
+          "radno_mjesto": "Lugar",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-118",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "branko-dujmic",
+          "ime": "Branko Dujmić",
+          "oib": "06381044325",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-119",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "anton-dzankic",
+          "ime": "Anton Džankić",
+          "oib": "98717834909",
+          "spol": "M",
+          "radno_mjesto": "Revirnik tehničar",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-120",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "mika-grdic",
+          "ime": "Mika Grdić",
+          "oib": "39279926462",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-121",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "petar-grdic",
+          "ime": "Petar Grdić",
+          "oib": "17444137585",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-122",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "ilija-ivosevic",
+          "ime": "Ilija Ivošević",
+          "oib": "56372810792",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-123",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "milos-ivosevic",
+          "ime": "Miloš Ivošević",
+          "oib": "26759652629",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-124",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "nedeljko-ivosevic",
+          "ime": "Nedeljko Ivošević",
+          "oib": "60288879991",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-125",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "rade-ivosevic",
+          "ime": "Rade Ivošević",
+          "oib": "21847379460",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-126",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "simica-jancic",
+          "ime": "Simica Jančić",
+          "oib": "59204743249",
+          "spol": "F",
+          "radno_mjesto": "Administrativno knjigovodstveni radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-127",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "hrvoje-jerak",
+          "ime": "Hrvoje Jerak",
+          "oib": "48624372152",
+          "spol": "M",
+          "radno_mjesto": "Upravitelj",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-128",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "ratko-kosanovic",
+          "ime": "Ratko Kosanović",
+          "oib": "26160277165",
+          "spol": "M",
+          "radno_mjesto": "Lugar",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-129",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "ilija-kusic",
+          "ime": "Ilija Kušić",
+          "oib": "99430940816",
+          "spol": "M",
+          "radno_mjesto": "Lugar",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-130",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "mile-kusic",
+          "ime": "Mile Kušić",
+          "oib": "58995228465",
+          "spol": "M",
+          "radno_mjesto": "Lugar",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-131",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "dubravka-luketic",
+          "ime": "Dubravka Luketić",
+          "oib": "11688158545",
+          "spol": "F",
+          "radno_mjesto": "Pomoćnik revirnika poslovođa",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-132",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "josip-luketic",
+          "ime": "Josip Luketić",
+          "oib": "65843277431",
+          "spol": "M",
+          "radno_mjesto": "Lugar",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-133",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "dino-mihalic",
+          "ime": "Dino Mihalić",
+          "oib": "01109456710",
+          "spol": "M",
+          "radno_mjesto": "Pomoćnik revirnika poslovođa",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-178",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "dusanka-milanovic",
+          "ime": "Dušanka Milanović",
+          "oib": "",
+          "spol": "F",
+          "radno_mjesto": "Administrativno knjigovodstveni radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-179",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "gordan-peric",
+          "ime": "Gordan Perić",
+          "oib": "57087533511",
+          "spol": "M",
+          "radno_mjesto": "Revirnik I",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-182",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "simo-ranic",
+          "ime": "Simo Ranić",
+          "oib": "37421096625",
+          "spol": "M",
+          "radno_mjesto": "Revirnik I",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-185",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "slavica-susanj",
+          "ime": "Slavica Sušanj",
+          "oib": "36349601344",
+          "spol": "F",
+          "radno_mjesto": "Skladištar",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-190",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "goran-zatezalo",
+          "ime": "Goran Zatezalo",
+          "oib": "51450387436",
+          "spol": "M",
+          "radno_mjesto": "Revirnik I",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-193",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "bojan-segan",
+          "ime": "Bojan Šegan",
+          "oib": "36514930818",
+          "spol": "M",
+          "radno_mjesto": "Pomoćnik revirnika poslovođa",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-195",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "stjepan-pribanic",
+          "ime": "Stjepan Pribanić",
+          "oib": "89042171893",
+          "spol": "M",
+          "radno_mjesto": "Pomoćnik revirnika poslovođa",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-197",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "durdica-luketic",
+          "ime": "Đurđica Luketić",
+          "oib": "77690407210",
+          "spol": "F",
+          "radno_mjesto": "Revirnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-198",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "drazen-salopek",
+          "ime": "Dražen Salopek",
+          "oib": "61146402311",
+          "spol": "M",
+          "radno_mjesto": "Revirnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-200",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "igor-musulin",
+          "ime": "Igor Musulin",
+          "oib": "32732735970",
+          "spol": "M",
+          "radno_mjesto": "Pomoćnik revirnika poslovođa",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "10-00-08/02-26-201",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "dalibor-kovacic",
+          "ime": "Dalibor Kovačić",
+          "oib": "60878316586",
+          "spol": "M",
+          "radno_mjesto": "Pomoćnik revirnika poslovođa",
+          "rjesenje": {
+            "klasa": "",
+            "urbroj": "",
+            "datum": ""
+          },
+          "aktivan": true
+        },
+        {
+          "id": "goran-sabljak",
+          "ime": "Goran Sabljak",
+          "oib": "65998976458",
+          "spol": "M",
+          "radno_mjesto": "Pomoćnik revirnika poslovođa",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "drazen-stojanovic",
+          "ime": "Dražen Stojanović",
+          "oib": "48953288440",
+          "spol": "M",
+          "radno_mjesto": "Pomoćnik revirnika poslovođa",
+          "rjesenje": {
+            "klasa": "",
+            "urbroj": "",
+            "datum": ""
+          },
+          "aktivan": true
+        },
+        {
+          "id": "jurica-zajc",
+          "ime": "Jurica Zajc",
+          "oib": "19532137658",
+          "spol": "M",
+          "radno_mjesto": "Pomoćnik revirnika poslovođa",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "miko-turkovic",
+          "ime": "Miko Turković",
+          "oib": "46683524546",
+          "spol": "M",
+          "radno_mjesto": "Lugar",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "dejan-radocaj",
+          "ime": "Dejan Radočaj",
+          "oib": "45775919924",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik sjekač",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "sasa-stjepanovic",
+          "ime": "Saša Stjepanović",
+          "oib": "82594320223",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik sjekač",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "danijel-cvetovac",
+          "ime": "Danijel Cvetovac",
+          "oib": "05269984468",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "milan-mogus",
+          "ime": "Milan Moguš",
+          "oib": "54790759350",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "ivica-puskaric",
+          "ime": "Ivica Puškarić",
+          "oib": "72425202771",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "davor-rupcic",
+          "ime": "Davor Rupčić",
+          "oib": "74325521601",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "tomislav-salopek",
+          "ime": "Tomislav Salopek",
+          "oib": "52522209410",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "damir-spehar",
+          "ime": "Damir Špehar",
+          "oib": "91198817767",
+          "spol": "M",
+          "radno_mjesto": "Šumski radnik",
+          "rjesenje": {
+            "klasa": "OG/26-01/133",
+            "urbroj": "",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "simun-cazin",
+          "ime": "Šimun Cazin",
+          "oib": "39868761892",
+          "spol": "M",
+          "radno_mjesto": "Pripravnik - šumarski tehničar",
+          "rjesenje": {
+            "klasa": "",
+            "urbroj": "",
+            "datum": ""
+          },
+          "aktivan": true
+        }
+      ]
+    },
+    {
+      "id": "saborsko-plaski",
+      "naziv": "Šumarija Saborsko-Plaški",
+      "jedinica_tekst": "Šumariji Saborsko-Plaški",
+      "employees": []
+    },
+    {
+      "id": "proizvodni-odjel",
+      "naziv": "Proizvodni odjel",
+      "jedinica_tekst": "Proizvodnom odjelu",
+      "employees": [
+        {
+          "id": "branko-ivosevic",
+          "ime": "Branko Ivošević",
+          "oib": "55472782003",
+          "spol": "M",
+          "radno_mjesto": "Stručni suradnik za pripremu rada",
+          "rjesenje": {
+            "klasa": "OG/26-01/-133",
+            "urbroj": "10-00-08/02-26-69",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "domagoj-palcic",
+          "ime": "Domagoj Palčić",
+          "oib": "10973266389",
+          "spol": "M",
+          "radno_mjesto": "Stručni suradnik za projektiranje",
+          "rjesenje": {
+            "klasa": "OG/26-01/-133",
+            "urbroj": "10-00-08/02-26-78",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "goran-ivosevic",
+          "ime": "Goran Ivošević",
+          "oib": "38678783376",
+          "spol": "M",
+          "radno_mjesto": "Stručni suradnik za mehanizaciju",
+          "rjesenje": {
+            "klasa": "OG/26-01/-133",
+            "urbroj": "10-00-08/02-26-104",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "mario-stipetic",
+          "ime": "Mario Stipetić",
+          "oib": "75463565411",
+          "spol": "M",
+          "radno_mjesto": "Rukovoditelj Proizvodnog odjela",
+          "rjesenje": {
+            "klasa": "OG/26-01/-133",
+            "urbroj": "10-00-08/02-26-102",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "mislav-tonkovic",
+          "ime": "Mislav Tonković",
+          "oib": "13111096082",
+          "spol": "M",
+          "radno_mjesto": "Stručni suradnik za uzgajanje šuma",
+          "rjesenje": {
+            "klasa": "OG/26-01/-133",
+            "urbroj": "10-00-08/02-26-70",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        },
+        {
+          "id": "nikolina-posek",
+          "ime": "Nikolina Pošek",
+          "oib": "76022236972",
+          "spol": "F",
+          "radno_mjesto": "Stručni suradnik za iskorištavanje šuma",
+          "rjesenje": {
+            "klasa": "OG/26-01/-133",
+            "urbroj": "10-00-08/02-26-65",
+            "datum": "25.02.2026."
+          },
+          "aktivan": true
+        }
+      ]
+    },
+    {
+      "id": "komercijalni-odjel",
+      "naziv": "Komercijalni odjel",
+      "jedinica_tekst": "Komercijalnom odjelu",
+      "employees": []
+    }
+  ]
+}

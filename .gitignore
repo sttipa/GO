@@ -1,0 +1,19 @@
+﻿__pycache__/
+*.pyc
+/python/
+GO-potvrde.zip
+/izlaz/*/*.pdf
+/izlaz/*/*/*.pdf
+/ulazni dokumenti/*/*.xlsx
+/ulazni dokumenti/*/*.pdf
+/ulazni dokumenti/Rješenja GO_šumarija Ogulin/
+
+_bmad/
+_bmad-output/
+izlaz/_final.docx
+ulazni dokumenti/~$*
+*.tmp
+
+
+ulazni dokumenti/Potvrda o korištenju godišnjeg odmora_*.doc
+
