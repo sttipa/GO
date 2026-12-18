@@ -59,7 +59,24 @@ def find_header(ws):
     raise ValueError("Nema zaglavlja s 'Datum' i 'GO'.")
 
 
-def extract_go_days(xlsx: Path):
+def parse_shared_go_dates(org: dict) -> set:
+    raw = org.get("zajednicki_go_datumi", [])
+    if isinstance(raw, str):
+        raw = [raw]
+    dates = set()
+    for value in raw:
+        if not isinstance(value, str):
+            continue
+        try:
+            parsed = datetime.strptime(value.strip(), "%d.%m.%Y.").date()
+            dates.add(parsed)
+        except ValueError:
+            print(f"UPOZORENJE: neispravan datum zajedničkog godišnjeg odmora: {value}")
+    return dates
+
+
+def extract_go_days(xlsx: Path, shared_go_dates: set | None = None):
+    shared_go_dates = shared_go_dates or set()
     wb = openpyxl.load_workbook(xlsx, data_only=True)
     result = []
     for sname in wb.sheetnames:
@@ -101,7 +118,20 @@ def extract_go_days(xlsx: Path):
             if day_num is None:
                 continue
             days.append(day_num)
-        result.append({"sheet": sname, "name_raw": name, "month": month, "year": year, "days": sorted(set(days))})
+        all_days = sorted(set(days))
+        excluded = sorted(
+            d for d in all_days
+            if date(year, month, d) in shared_go_dates
+        )
+        personal_days = [d for d in all_days if d not in excluded]
+        result.append({
+            "sheet": sname,
+            "name_raw": name,
+            "month": month,
+            "year": year,
+            "days": personal_days,
+            "zajednicki_go_dani": excluded,
+        })
     return result
 
 
@@ -189,7 +219,10 @@ def build_replacements(emp: dict, org: dict, unit: dict, days: list[int], month:
     zaposlen = gender_word(spol, "zaposlen", "zaposlena")
     radnik_rijec = gender_word(spol, "radnik", "radnica")
     uvod = gender_word(spol, "Radniku", "Radnici")
-    urbroj_potvrde = org.get("urbroj_potvrde_prefiks", "10-00-01/01-26-")
+    urbroj_potvrde = unit.get(
+        "urbroj_potvrde_prefiks",
+        org.get("urbroj_potvrde_prefiks", "10-00-01/01-26-"),
+    )
     jedinica = unit.get("jedinica_tekst") or org.get("jedinica", "Proizvodnom odjelu")
     broj_dana = len(days)
     dana_txt = "dan" if broj_dana == 1 else "dana"
@@ -198,6 +231,7 @@ def build_replacements(emp: dict, org: dict, unit: dict, days: list[int], month:
         "UR.BROJ: 10-00-01/01-26-": f"UR.BROJ: {urbroj_potvrde}",
         "Ur.broj: 10-00-01/01-26-": f"UR.BROJ: {urbroj_potvrde}",
         "radnik/ca ______________________, OIB: _______________": f"{radnik_rijec} {emp['ime']}, OIB: {emp['oib']}",
+        "na radnom mjestu ____________________________________": f"na radnom mjestu {emp['radno_mjesto']}",
         "zaposlena u HRVATSKIM ŠUMAMA d.o.o. Zagreb, na radnom mjestu ____________________________________,": f"{zaposlen} u HRVATSKIM ŠUMAMA d.o.o. Zagreb, u {jedinica}, na radnom mjestu {emp['radno_mjesto']},",
         "za ________. godinu": f"za {year}. godinu",
         "KLASA:_________________, UR.BROJ:____________________ od dana _______________ godine.": f"KLASA:{rj['klasa']}, UR.BROJ:{rj['urbroj']} od dana {rj['datum']} godine.",
@@ -365,7 +399,8 @@ def main():
 
     issue_date = datetime.strptime(args.date, "%d.%m.%Y.").date() if args.date else date.today()
 
-    records = extract_go_days(xlsx)
+    shared_go_dates = parse_shared_go_dates(org)
+    records = extract_go_days(xlsx, shared_go_dates)
     if not records:
         print("Nema zapisa u Excelu.")
         sys.exit(1)
@@ -385,7 +420,10 @@ def main():
         if args.only and norm(args.only) not in norm(emp["ime"]):
             continue
         if not rec["days"]:
-            skipped.append((emp["ime"], "nema GO dana"))
+            if rec.get("zajednicki_go_dani"):
+                skipped.append((emp["ime"], "samo zajednički GO dani; isključeni iz potvrde"))
+            else:
+                skipped.append((emp["ime"], "nema GO dana"))
             continue
         jobs.append((emp, rec))
 

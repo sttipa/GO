@@ -7,6 +7,13 @@
     "mjesto_izdavanja": "Ogulin",
     "klasa_potvrde_prefiks": "OG/26-01/133",
     "urbroj_potvrde_prefiks": "10-00-01/01-26-",
+    "zajednicki_go_datumi": [
+      "02.01.2026.",
+      "05.01.2026.",
+      "05.06.2026.",
+      "24.12.2026.",
+      "31.12.2026."
+    ],
     "naputak": {
       "klasa": "DIR/21-01/1403",
       "urbroj": "00-07-03/01-25-31",
@@ -36,6 +43,7 @@
       "id": "ogulin",
       "naziv": "Šumarija Ogulin",
       "jedinica_tekst": "Šumariji Ogulin",
+      "urbroj_potvrde_prefiks": "10-04/02-26-",
       "employees": [
         {
           "id": "drazen-badanjak",
@@ -634,6 +642,7 @@
       "id": "proizvodni-odjel",
       "naziv": "Proizvodni odjel",
       "jedinica_tekst": "Proizvodnom odjelu",
+      "urbroj_potvrde_prefiks": "10-00-01/01-26-",
       "employees": [
         {
           "id": "branko-ivosevic",
@@ -701,8 +710,8 @@
           "aktivan": true
         },
         {
-          "id": "nikolina-posek",
-          "ime": "Nikolina Pošek",
+          "id": "nikolina-pozek",
+          "ime": "Nikolina Požek",
           "oib": "76022236972",
           "spol": "F",
           "radno_mjesto": "Stručni suradnik za iskorištavanje šuma",

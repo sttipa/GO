@@ -1,6 +1,7 @@
 import json
 import os
 import re
+from datetime import datetime
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -37,6 +38,57 @@ def ask(label, default=""):
     suf = f" [{default}]" if default else ""
     v = input(f"{label}{suf}: ").strip()
     return v if v else default
+
+
+def edit_shared_go_dates(org):
+    dates = org.setdefault("zajednicki_go_datumi", [])
+    while True:
+        print("\nZajednički GO datumi:")
+        if not dates:
+            print("  (popis je prazni)")
+        else:
+            for i, value in enumerate(dates, 1):
+                print(f"  {i}) {value}")
+        print("  1) Dodaj datum")
+        print("  2) Ukloni datum")
+        print("  3) Povratak")
+        choice = input("Odabir: ").strip()
+        if choice == "1":
+            value = ask("Datum DD.MM.GGGG.", "")
+            if not value:
+                continue
+            try:
+                datetime.strptime(value, "%d.%m.%Y.")
+            except ValueError:
+                print("Neispravan datum. Koristi format DD.MM.GGGG.")
+                continue
+            if value not in dates:
+                dates.append(value)
+                dates.sort(key=lambda s: datetime.strptime(s, "%d.%m.%Y."))
+                print("Dodano.")
+            else:
+                print("Datum već postoji.")
+        elif choice == "2":
+            if not dates:
+                print("Nema datuma za ukloniti.")
+                continue
+            idx = ask("Redni broj datuma", "")
+            if idx.isdigit() and 1 <= int(idx) <= len(dates):
+                print(f"Uklonjeno: {dates.pop(int(idx) - 1)}")
+            else:
+                print("Neispravan odabir.")
+        elif choice == "3":
+            return
+        else:
+            print("Neispravan odabir.")
+
+
+def edit_unit_urbroj(unit):
+    print(f"\nUR.BROJ prefiks za {unit['naziv']}")
+    current = unit.get("urbroj_potvrde_prefiks", "")
+    value = ask("UR.BROJ prefiks potvrde", current)
+    unit["urbroj_potvrde_prefiks"] = value
+    print("Ažurirano.")
 
 
 def edit_employee(emp, default_klasa, default_datum):
@@ -79,8 +131,10 @@ def main():
         print("  1) Dodaj novog djelatnika")
         print("  2) Uredi postojećeg djelatnika")
         print("  3) Ispiši popis")
-        print("  4) Spremi i izađi")
-        print("  5) Izađi bez spremanja")
+        print("  4) Uredi UR.BROJ prefiks jedinice")
+        print("  5) Uredi zajedničke GO datume")
+        print("  6) Spremi i izađi")
+        print("  7) Izađi bez spremanja")
         choice = input("Odabir: ").strip()
 
         if choice == "1":
@@ -113,10 +167,14 @@ def main():
                 rj = e.get("rjesenje", {})
                 print(f"- {e.get('ime','')} | OIB:{e.get('oib') or '---'} | {e.get('radno_mjesto','')} | {rj.get('urbroj','')} | {rj.get('datum','')}")
         elif choice == "4":
+            edit_unit_urbroj(unit)
+        elif choice == "5":
+            edit_shared_go_dates(org)
+        elif choice == "6":
             save(data)
             print(f"Spremljeno: {EMP_FILE}")
             break
-        elif choice == "5":
+        elif choice == "7":
             print("Nije spremljeno.")
             break
         else:
